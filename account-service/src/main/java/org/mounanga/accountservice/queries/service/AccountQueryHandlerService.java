@@ -14,7 +14,6 @@ import org.mounanga.accountservice.queries.query.GetOperationByIdQuery;
 import org.mounanga.accountservice.queries.reposiory.AccountRepository;
 import org.mounanga.accountservice.queries.reposiory.OperationRepository;
 import org.mounanga.accountservice.queries.util.mapper.Mapper;
-import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Service;
@@ -73,8 +72,8 @@ public class AccountQueryHandlerService {
     public List<OperationResponseDTO> handle(@NotNull GetOperationByAccountId query){
         log.info("GetOperationByAccountId handled");
         Pageable pageable = PageRequest.of(query.getPage(), query.getSize());
-        Page<Operation> operationPage = operationRepository.findByAccountId(query.getAccountId(), pageable);
+        List<Operation> operations = operationRepository.findByAccountId(query.getAccountId(), pageable);
         log.info("Operations found for account {}", query.getAccountId());
-        return Mapper.fromOperations(operationPage.getContent());
+        return Mapper.fromOperations(operations);
     }
 }

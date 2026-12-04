@@ -15,8 +15,6 @@ import org.mounanga.accountservice.queries.query.GetOperationByIdQuery;
 import org.mounanga.accountservice.queries.reposiory.AccountRepository;
 import org.mounanga.accountservice.queries.reposiory.OperationRepository;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.data.domain.Page;
-import org.springframework.data.domain.PageImpl;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
 
@@ -159,10 +157,10 @@ class AccountQueryHandlerServiceTest {
         // Given
         GetOperationByAccountId query = new GetOperationByAccountId("accountId", 0, 10);
         Pageable pageable = PageRequest.of(query.getPage(), query.getSize());
-        Page<Operation> operationPage = new PageImpl<>(Collections.singletonList(operation));
+        List<Operation> operations = Collections.singletonList(operation);
 
         // Mocking the repository call
-        when(operationRepository.findByAccountId(query.getAccountId(), pageable)).thenReturn(operationPage);
+        when(operationRepository.findByAccountId(query.getAccountId(), pageable)).thenReturn(operations);
 
         // When
         List<OperationResponseDTO> result = accountQueryHandlerService.handle(query);
@@ -178,10 +176,10 @@ class AccountQueryHandlerServiceTest {
         // Given
         GetOperationByAccountId query = new GetOperationByAccountId("accountId", 0, 10);
         Pageable pageable = PageRequest.of(query.getPage(), query.getSize());
-        Page<Operation> operationPage = new PageImpl<>(Collections.emptyList());
+        List<Operation> operations = Collections.emptyList();
 
         // Mocking the repository call
-        when(operationRepository.findByAccountId(query.getAccountId(), pageable)).thenReturn(operationPage);
+        when(operationRepository.findByAccountId(query.getAccountId(), pageable)).thenReturn(operations);
 
         // When
         List<OperationResponseDTO> result = accountQueryHandlerService.handle(query);
