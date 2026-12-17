@@ -1,21 +1,13 @@
-FROM openjdk:21-oracle
+FROM eclipse-temurin:21-jdk-alpine AS build
+WORKDIR /app
+COPY .mvn/ .mvn/
+COPY mvnw pom.xml ./
+RUN chmod +x mvnw && ./mvnw dependency:go-offline -B
+COPY src/ src/
+RUN ./mvnw clean package -DskipTests -B
 
-# Definition of the maintainer and author of the image
-LABEL authors="Brody Gaudel MOUNANGA BOUKA"
-LABEL maintainer="Brody Gaudel MOUNANGA BOUKA"
-
-# Setting environment variables
-ENV DISCOVERY_SERVICE=http://localhost:8761/eureka/
-ENV MAIL_HOST=172.18.0.4
-ENV MAIL_PORT=1025
-ENV MAIL_USERNAME=brody
-ENV MAIL_PASSWORD=brody
-ENV EMAIL_SYSTEM=notification@bank.com
-
-
-
-# Copying your jar application into the container
-COPY target/notification-service-0.0.1.jar notification-service.jar
-
-# Command to launch the application when running the container
-ENTRYPOINT ["java","-jar","notification-service.jar"]
+FROM eclipse-temurin:21-jre-alpine
+WORKDIR /app
+COPY --from=build /app/target/*.jar app.jar
+EXPOSE 8887
+ENTRYPOINT ["java", "-jar", "app.jar"]
