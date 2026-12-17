@@ -60,8 +60,10 @@ services:
       - MYSQL_HOST=172.18.0.2
       - MYSQL_PORT=3306
       - MYSQL_DATABASE=utilisateur
-      - JWT_SECRET=AaZzBbCcYyDdXxEeWwFf
-      - JWT_EXPIRATION=604800000
+      - OIDC_ISSUER=${OIDC_ISSUER:?OIDC_ISSUER must be set}
+      - OIDC_CLIENT_ID=${OIDC_CLIENT_ID:?OIDC_CLIENT_ID must be set}
+      - OIDC_USERNAME_CLAIM=${OIDC_USERNAME_CLAIM:-preferred_username}
+      - OIDC_ROLES_CLAIM=${OIDC_ROLES_CLAIM:-roles}
     depends_on:
       - discovery-service
       - gateway-service
@@ -83,8 +85,10 @@ services:
       - MYSQL_HOST=172.18.0.2
       - MYSQL_PORT=3306
       - MYSQL_DATABASE=customer_db
-      - JWT_SECRET=AaZzBbCcYyDdXxEeWwFf
-      - JWT_EXPIRATION=604800000
+      - OIDC_ISSUER=${OIDC_ISSUER:?OIDC_ISSUER must be set}
+      - OIDC_CLIENT_ID=${OIDC_CLIENT_ID:?OIDC_CLIENT_ID must be set}
+      - OIDC_USERNAME_CLAIM=${OIDC_USERNAME_CLAIM:-preferred_username}
+      - OIDC_ROLES_CLAIM=${OIDC_ROLES_CLAIM:-roles}
     depends_on:
       - discovery-service
       - gateway-service
@@ -109,8 +113,10 @@ services:
       - AXON_HOST=172.18.0.3
       - AXON_PORT=8124
       - AXON_CONSOLE=df10b708-0:6p47cea5j2ff4ae0a17p227163886825
-      - JWT_SECRET=AaZzBbCcYyDdXxEeWwFf
-      - JWT_EXPIRATION=604800000
+      - OIDC_ISSUER=${OIDC_ISSUER:?OIDC_ISSUER must be set}
+      - OIDC_CLIENT_ID=${OIDC_CLIENT_ID:?OIDC_CLIENT_ID must be set}
+      - OIDC_USERNAME_CLAIM=${OIDC_USERNAME_CLAIM:-preferred_username}
+      - OIDC_ROLES_CLAIM=${OIDC_ROLES_CLAIM:-roles}
     depends_on:
       - discovery-service
       - gateway-service

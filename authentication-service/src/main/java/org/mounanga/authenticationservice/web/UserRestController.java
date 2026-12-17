@@ -3,8 +3,7 @@ package org.mounanga.authenticationservice.web;
 import org.mounanga.authenticationservice.dto.*;
 import org.mounanga.authenticationservice.service.UserService;
 import org.springframework.security.access.prepost.PreAuthorize;
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.core.userdetails.UserDetails;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 import org.springframework.web.bind.annotation.*;
 
 @RestController
@@ -31,9 +30,8 @@ public class UserRestController {
 
     @PreAuthorize("hasAnyAuthority('USER','ADMIN','SUPER_ADMIN')")
     @PostMapping("/pwd")
-    public UserResponseDTO updatePassword(@RequestBody UpdatePasswordRequestDTO dto) {
-        String username = getCurrentUsername();
-        return userService.updatePassword(username, dto);
+    public UserResponseDTO updatePassword(@RequestBody UpdatePasswordRequestDTO dto, JwtAuthenticationToken authentication) {
+        return userService.updatePassword(authentication.getName(), dto);
     }
 
     @PreAuthorize("hasAnyAuthority('USER','ADMIN','SUPER_ADMIN')")
@@ -70,9 +68,8 @@ public class UserRestController {
 
     @PreAuthorize("hasAnyAuthority('USER','ADMIN','SUPER_ADMIN')")
     @GetMapping("/profile")
-    public UserResponseDTO getUserByUsername() {
-        String username = getCurrentUsername();
-        return userService.getUserByUsername(username);
+    public UserResponseDTO getUserByUsername(JwtAuthenticationToken authentication) {
+        return userService.getUserByUsername(authentication.getName());
     }
 
     @PreAuthorize("hasAnyAuthority('ADMIN','SUPER_ADMIN')")
@@ -87,14 +84,5 @@ public class UserRestController {
                                                         @RequestParam(defaultValue = "0") int page,
                                                         @RequestParam(defaultValue = "10") int size) {
         return userService.searchUsers(query, page, size);
-    }
-
-
-    private String getCurrentUsername() {
-        Object principal = SecurityContextHolder.getContext().getAuthentication().getPrincipal();
-        if (principal instanceof UserDetails userDetails) {
-            return userDetails.getUsername();
-        }
-        return principal.toString();
     }
 }
