@@ -33,8 +33,8 @@ public class PasswordServiceImpl implements PasswordService {
 
     @Override
     public void requestCodeToResetPassword(String email) {
+        log.info("Requesting code to reset password");
         User user = findUserByEmail(email);
-        log.info("Requesting code to reset password for user id: {}", user.getId());
 
         //Checking whether there is a pending verification request
         Verification existingVerification = verificationRepository.findByEmail(user.getEmail()).orElse(null);
