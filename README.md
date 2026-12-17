@@ -68,12 +68,20 @@ This application leverages the **Axon Framework** for implementing **CQRS** and 
     cd bank
     ```
 
-2. Package the microservices with Maven:
+2. Configure OIDC. The authentication, customer and account services are OAuth2 resource servers and only accept bearer access tokens from your OIDC provider. Set these before starting them (or before `docker compose up`):
+    ```bash
+    export OIDC_ISSUER=https://idp.example.com/realms/bank   # issuer URL; discovery + JWKS are fetched from it
+    export OIDC_CLIENT_ID=bank-api                            # required token audience
+    # optional: OIDC_USERNAME_CLAIM (default preferred_username), OIDC_ROLES_CLAIM (default roles)
+    ```
+    The username claim must match the bank `username`, and the roles claim must carry `USER`, `ADMIN` or `SUPER_ADMIN`.
+
+3. Package the microservices with Maven:
     ```bash
     mvn clean install
     ```
 
-3. Start each service individually using Maven:
+4. Start each service individually using Maven:
     - Start the **Axon Server** (make sure it's running before starting any other services):
       ```bash
       java -jar axonserver.jar

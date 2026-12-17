@@ -4,7 +4,7 @@
 # Authentication Service
 
 ## Overview
-The **Authentication Service** handles user management, role assignment, and authentication processes. It utilizes **Spring Security** for securing endpoints and managing user sessions, while **Java JWT** is employed for token-based authentication. This service ensures that only authenticated and authorized users can access specific resources.
+The **Authentication Service** handles user management, role assignment, and authentication processes. It utilizes **Spring Security** for securing endpoints and managing user sessions, while bearer access tokens issued by an external **OIDC provider** are validated as an OAuth2 resource server. This service ensures that only authenticated and authorized users can access specific resources.
 
 This service is built with **Java 21**, **Spring Boot**, and **Spring Security**.
 
@@ -12,7 +12,7 @@ This service is built with **Java 21**, **Spring Boot**, and **Spring Security**
 - **Java 21**
 - **Spring Boot** 3.3.4
 - **Spring Security** for authentication and authorization
-- **Java JWT** for token management
+- **Spring OAuth2 Resource Server** for OIDC token validation
 - **Maven**
 
 ## Default Roles and Super Admin Creation
@@ -100,7 +100,7 @@ public class AuthenticationRestController {
 #### Endpoints
 | HTTP Method | Endpoint                 | Description                                          |
 |-------------|--------------------------|------------------------------------------------------|
-| POST        | `/authentication/login`   | Authenticate a user and return JWT token            |
+| POST        | `/authentication/login`   | Record a login for the bearer token's user (tokens are issued by the OIDC provider) |
 
 ## Data Transfer Objects (DTOs)
 
@@ -114,8 +114,7 @@ public class AuthenticationRestController {
 - **RoleRequestDTO**: Used to create or update a role.
 
 ### Login DTOs
-- **LoginResponseDTO**: Contains JWT and password update requirement.
-- **LoginRequestDTO**: Contains user credentials for authentication.
+- **LoginResponseDTO**: Contains the password update requirement.
 
 ### Change Password DTO
 - **ChangePasswordRequestDTO**: Used to reset the user's password.
@@ -136,6 +135,6 @@ public UserResponseDTO createUser(@RequestBody UserRequestDTO dto) {
 ```
 
 ## Conclusion
-The **Authentication Service** provides a comprehensive solution for user management and authentication. With robust role-based access control and JWT integration, it ensures secure and efficient user interactions within the application.
+The **Authentication Service** provides a comprehensive solution for user management and authentication. With robust role-based access control and OIDC integration, it ensures secure and efficient user interactions within the application.
 
 ---
