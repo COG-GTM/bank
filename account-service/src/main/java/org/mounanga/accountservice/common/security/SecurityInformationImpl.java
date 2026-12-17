@@ -10,9 +10,9 @@ public class SecurityInformationImpl implements SecurityInformation {
 
     @Override
     public String getUsername() {
-        if (SecurityContextHolder.getContext().getAuthentication() instanceof JwtAuthenticationToken token) {
+        if (SecurityContextHolder.getContext().getAuthentication() instanceof JwtAuthenticationToken token && token.getName() != null) {
             return token.getName();
         }
-        throw new AuthenticationCredentialsNotFoundException("No OIDC access token in the security context");
+        throw new AuthenticationCredentialsNotFoundException("No OIDC access token with a username claim in the security context");
     }
 }
