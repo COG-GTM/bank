@@ -5,6 +5,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
 import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.security.core.GrantedAuthority;
+import org.springframework.security.oauth2.core.OAuth2TokenValidator;
 import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationConverter;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
@@ -26,6 +27,9 @@ class OidcSecurityTest {
 
     @Autowired
     private JwtAuthenticationConverter jwtAuthenticationConverter;
+
+    @Autowired
+    private OAuth2TokenValidator<Jwt> usernameClaimValidator;
 
     @Test
     void rejectsRequestsWithoutBearerToken() throws Exception {
@@ -57,5 +61,14 @@ class OidcSecurityTest {
 
         assertThat(authentication.getName()).isEqualTo("jdoe");
         assertThat(authentication.getAuthorities()).extracting(GrantedAuthority::getAuthority).containsExactly("ADMIN");
+    }
+
+    @Test
+    void rejectsTokensWithoutUsernameClaim() {
+        Jwt withUsername = Jwt.withTokenValue("token").header("alg", "RS256").claim("preferred_username", "jdoe").build();
+        Jwt withoutUsername = Jwt.withTokenValue("token").header("alg", "RS256").subject("8b0f3c2e").build();
+
+        assertThat(usernameClaimValidator.validate(withUsername).hasErrors()).isFalse();
+        assertThat(usernameClaimValidator.validate(withoutUsername).hasErrors()).isTrue();
     }
 }
