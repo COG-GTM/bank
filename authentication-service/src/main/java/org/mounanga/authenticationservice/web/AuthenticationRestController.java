@@ -1,10 +1,9 @@
 package org.mounanga.authenticationservice.web;
 
-import org.mounanga.authenticationservice.dto.LoginRequestDTO;
 import org.mounanga.authenticationservice.dto.LoginResponseDTO;
 import org.mounanga.authenticationservice.service.AuthenticationService;
+import org.springframework.security.oauth2.server.resource.authentication.JwtAuthenticationToken;
 import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -19,7 +18,7 @@ public class AuthenticationRestController {
     }
 
     @PostMapping("/login")
-    public LoginResponseDTO authenticate(@RequestBody LoginRequestDTO requestDTO) {
-        return authenticationService.authenticate(requestDTO);
+    public LoginResponseDTO authenticate(JwtAuthenticationToken authentication) {
+        return authenticationService.authenticate(authentication.getName());
     }
 }
