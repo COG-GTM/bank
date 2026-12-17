@@ -67,7 +67,7 @@ public class AuthenticationServiceApplication {
                     superAdmin.setPassword(passwordEncoder.encode(defaultPassword));
                     superAdmin.setEnabled(true);
                     User savedUser = userRepository.save(superAdmin);
-                    log.info("SUPER ADMIN created successfully with password '{}'", defaultPassword);
+                    log.info("SUPER ADMIN created successfully with id '{}'; initial password must be changed on first login", savedUser.getId());
                     List<Role> roleList = roleRepository.findAll();
                     savedUser.setRoles(roleList);
                     User updatedUser = userRepository.save(savedUser);
