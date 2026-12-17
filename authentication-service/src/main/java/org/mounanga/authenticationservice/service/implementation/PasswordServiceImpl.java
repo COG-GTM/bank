@@ -33,8 +33,8 @@ public class PasswordServiceImpl implements PasswordService {
 
     @Override
     public void requestCodeToResetPassword(String email) {
-        log.info("Requesting code to reset password for email: {}", email);
         User user = findUserByEmail(email);
+        log.info("Requesting code to reset password for user id: {}", user.getId());
 
         //Checking whether there is a pending verification request
         Verification existingVerification = verificationRepository.findByEmail(user.getEmail()).orElse(null);
@@ -46,14 +46,14 @@ public class PasswordServiceImpl implements PasswordService {
         //Delete old check if it exists and is expired
         if (existingVerification != null) {
             verificationRepository.delete(existingVerification);
-            log.info("Expired verification for email {} deleted", email);
+            log.info("Expired verification for user id {} deleted", user.getId());
         }
 
         //Create a new verification and send the code by email
         Verification newVerification = createAndSaveVerification(user.getEmail());
         sendByMail(newVerification);
 
-        log.info("Verification code sent to email: {}", email);
+        log.info("Verification code sent to user id: {}", user.getId());
     }
 
     @Override

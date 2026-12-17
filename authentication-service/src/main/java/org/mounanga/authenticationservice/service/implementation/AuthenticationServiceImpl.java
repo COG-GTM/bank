@@ -82,7 +82,7 @@ public class AuthenticationServiceImpl implements AuthenticationService {
 
     private User getUserByUsername(String username) {
         return userRepository.findByUsername(username).orElseThrow(() -> {
-            log.error("User not found with username or email: {}", username);
+            log.error("User not found for the supplied username or email");
             return new UserNotFoundException("User not found");
         });
     }
