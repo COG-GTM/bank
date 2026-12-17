@@ -15,9 +15,15 @@
     <description>bank-parent</description>
     <packaging>pom</packaging>
 
-    <properties>
-        <nimbus-jose-jwt.version>9.37.4</nimbus-jose-jwt.version>
-    </properties>
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>com.nimbusds</groupId>
+                <artifactId>nimbus-jose-jwt</artifactId>
+                <version>9.37.4</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
 
     <modules>
         <module>discovery-service</module>
